@@ -25,6 +25,8 @@ struct AuthSession {
     QString user_type;
     // authlib-injector API root (empty when not needed)
     QString authlib_injector_server;
+    //! the server above is the built-in one for offline skins
+    bool local_skin = false;
     // the actual launch mode for this session
     LaunchMode launchMode;
 };

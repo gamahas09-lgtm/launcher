@@ -17,6 +17,8 @@
  */
 
 #include "SkinManageDialog.h"
+
+#include <QCryptographicHash>
 #include "net/RPCSink.h"
 #include "ui/dialogs/skins/draw/SkinOpenGLWindow.h"
 #include "ui_SkinManageDialog.h"
@@ -286,6 +288,24 @@ void SkinManageDialog::accept()
     }
     auto path = skin->getPath();
 
+    if (m_acct->accountType() == AccountType::Offline) {
+        QFile file(path);
+        if (!file.open(QIODevice::ReadOnly)) {
+            CustomMessageBox::selectable(this, tr("Skin Upload"), tr("Skin file does not exist!"), QMessageBox::Warning)->exec();
+            reject();
+            return;
+        }
+        // offline accounts keep the skin locally, nothing is uploaded
+        auto& stored = m_acct->accountData()->minecraftProfile.skin;
+        stored.data = file.readAll();
+        stored.variant = skin->getModelString().toUpper();
+        stored.url = "offline:" + QString::fromLatin1(QCryptographicHash::hash(stored.data, QCryptographicHash::Sha1).toHex());
+        skin->setURL(stored.url);
+        emit m_acct->changed();
+        QDialog::accept();
+        return;
+    }
+
     ProgressDialog prog(this);
     NetJob::Ptr skinUpload{ new NetJob(tr("Change skin"), APPLICATION->network(), 1) };
 
@@ -314,6 +334,13 @@ void SkinManageDialog::accept()
 
 void SkinManageDialog::on_resetBtn_clicked()
 {
+    if (m_acct->accountType() == AccountType::Offline) {
+        m_acct->accountData()->minecraftProfile.skin = {};
+        emit m_acct->changed();
+        QDialog::accept();
+        return;
+    }
+
     ProgressDialog prog(this);
     NetJob::Ptr skinReset{ new NetJob(tr("Reset skin"), APPLICATION->network(), 1) };
     skinReset->addNetAction(makeSkinDeleteRequest(m_acct->accessToken()));

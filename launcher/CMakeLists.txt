@@ -377,6 +377,9 @@ set(MINECRAFT_SOURCES
     minecraft/skins/SkinModel.h
     minecraft/skins/SkinList.cpp
     minecraft/skins/SkinList.h
+    minecraft/skins/OfflineSkinServer.cpp
+    minecraft/skins/OfflineSkinServer.h
+    minecraft/skins/OfflineSkinKey.h
 
     minecraft/Agent.h)
 

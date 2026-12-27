@@ -1,0 +1,36 @@
+// Key pair used only to sign textures served on 127.0.0.1. It protects nothing, so it is fine to ship it.
+#pragma once
+
+namespace OfflineSkinKey {
+const char* const Modulus =
+    "a5a16e9d5d245cb71a6ca3a0dfd80d55e765df7d2a05d6976d708a8d691850d0017048f995c92d2202db61189c48d892"
+    "7de1db4c6a746905e77c622ed39aa08b2d4e44f95c7bdbf54965d7cf959bccb0152dc4c51431ee03fa7c92d8cec52dc3"
+    "5401a662cd367161c1f18bb70589384f5e07ade79ee84fc2b6429156ef2fcc47d4d42795cad80a99e1b624dcb046119b"
+    "dda18a1f2c7c65cd3ba74bb2df9d04f312f1342559bf75516a83dd7a129298af4c343f65c69d703cbda2167daa3ef819"
+    "84ffda1686e4a8ba023fdf98ae70ceb17248068cf8062be3f4ab601cac5e928d5535046e1446b32a4b40024ed4497820"
+    "4567ba16bec653178acfcc90d6c41c61";
+const char* const PrivateExponent =
+    "1405d7f6c8c919e19372deb516afbfacf589a88d8659a8ff8008c2e1d025530a524cde058e1e013418b451f5efaebebf"
+    "b6dd699815fbccabc762e4b0ff290a3a1e57ffee9a9ce93d008a81f463af04a7a4bd2109d22481bee9612094cfd4f670"
+    "a3e48480c7de1fb179b356f88bd572d69014cd93da9a004a6c4e2529254684a35877418e4293ffec2a80a13894bd424b"
+    "5302d943f4ea029be2e29f14986b85678e288019e244dd6ce337c5cb0cb88614ee5ab23a1253bd440f26b5634754e1b6"
+    "8d43217a42197e854575c186c5ea3e7308ff72607d226189fb45a81eb3c5dcf8bd673f11605c8b2fc971ad2982947726"
+    "3e3e9903b86d6da2310d009848684da1";
+const char* const R2 =
+    "8b9148f5742695f7f6187b192d3c7400660ed4e359cda71cb498e4a4fce8faf8a4e91ce46dd12508fb8f6ab4ec6ca081"
+    "4229daf725eaa9241462fff8f2c5e48b09a3c0c48d0ca462876dd9326d330987dfec9f2c91a288e1537e2d1ff4f5cf74"
+    "04cbdf5babd29ebb62dd7a84b6417612a55cd9a03a96331868872fc6a12133de461acbd837ba70f12fc48a85c8575716"
+    "94c506cca739323d0316651314fd4ac93e8bb0a985ee11ddc2159726380895a0c444064d7a25e0d491ddf75503d8f4de"
+    "e007c0f5803354e3e06a412eb94f567350ba45eee1bdbd5e73b56b6b2ee8a5c45ac52c6cca67a5296114a7fa82de873b"
+    "09544cf4d102ca9a805204a4cf062a7c";
+const char* const PublicPem =
+    "-----BEGIN PUBLIC KEY-----\n"
+    "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEApaFunV0kXLcabKOg39gN\n"
+    "Vedl330qBdaXbXCKjWkYUNABcEj5lcktIgLbYRicSNiSfeHbTGp0aQXnfGIu05qg\n"
+    "iy1ORPlce9v1SWXXz5WbzLAVLcTFFDHuA/p8ktjOxS3DVAGmYs02cWHB8Yu3BYk4\n"
+    "T14Hreee6E/CtkKRVu8vzEfU1CeVytgKmeG2JNywRhGb3aGKHyx8Zc07p0uy350E\n"
+    "8xLxNCVZv3VRaoPdehKSmK9MND9lxp1wPL2iFn2qPvgZhP/aFobkqLoCP9+YrnDO\n"
+    "sXJIBoz4Bivj9KtgHKxeko1VNQRuFEazKktAAk7USXggRWe6Fr7GUxeKz8yQ1sQc\n"
+    "YQIDAQAB\n"
+    "-----END PUBLIC KEY-----\n";
+}  // namespace OfflineSkinKey

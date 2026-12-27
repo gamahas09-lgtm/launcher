@@ -644,7 +644,7 @@ void MainWindow::repopulateAccountsMenu()
     auto accounts = APPLICATION->accounts();
     MinecraftAccountPtr defaultAccount = accounts->defaultAccount();
 
-    bool canChangeSkin = defaultAccount && (defaultAccount->accountType() == AccountType::MSA) && !defaultAccount->isActive();
+    bool canChangeSkin = defaultAccount && (defaultAccount->accountType() != AccountType::AuthlibInjector) && !defaultAccount->isActive();
     ui->actionManageSkins->setEnabled(canChangeSkin);
 
     QString active_profileId = "";
@@ -1420,7 +1420,13 @@ void MainWindow::on_actionManageSkins_triggered()
 {
     auto account = APPLICATION->accounts()->defaultAccount();
 
-    if (account && (account->accountType() == AccountType::MSA) && !account->isActive()) {
+    if (account && account->accountType() == AccountType::ElyBy) {
+        // Ely.by has no upload API for launchers, so its skins are changed on the website
+        DesktopServices::openUrl(QUrl("https://ely.by/skins"));
+        return;
+    }
+
+    if (account && account->accountType() != AccountType::AuthlibInjector && !account->isActive()) {
         SkinManageDialog dialog(this, account);
         dialog.exec();
     }

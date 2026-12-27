@@ -59,6 +59,7 @@
 #include "JavaCommon.h"
 #include "launch/steps/TextPrint.h"
 #include "tasks/Task.h"
+#include "minecraft/skins/OfflineSkinServer.h"
 #include "ui/dialogs/ChooseOfflineNameDialog.h"
 
 LaunchController::LaunchController() = default;
@@ -380,6 +381,16 @@ bool LaunchController::reauthenticateAccount(const MinecraftAccountPtr& account,
 
 void LaunchController::launchInstance()
 {
+    // offline accounts with a chosen skin get it through the built-in local skin server
+    if (m_session && m_accountToUse && m_accountToUse->accountType() == AccountType::Offline && m_session->launchMode != LaunchMode::Demo) {
+        const auto& skin = m_accountToUse->accountData()->minecraftProfile.skin;
+        if (!skin.data.isEmpty()) {
+            static auto* skinServer = new OfflineSkinServer(qApp);
+            m_session->authlib_injector_server = skinServer->serve(m_session->uuid, m_session->player_name, skin.data, skin.variant == "SLIM");
+            m_session->local_skin = !m_session->authlib_injector_server.isEmpty();
+        }
+    }
+
     Q_ASSERT(m_instance != nullptr);
     Q_ASSERT(m_session.get() != nullptr);
 
